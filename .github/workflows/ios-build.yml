@@ -1,0 +1,25 @@
+name: Build iOS App
+
+on:
+    push:
+        branches: ["main"]
+    pull_request:
+        branches: ["main"]
+
+jobs:
+    build:
+        runs-on: macos-15
+
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Setup .NET
+              uses: actions/setup-dotnet@v4
+              with:
+                  dotnet-version: 9.0.x
+
+            - name: Install MAUI Workload
+              run: dotnet workload install maui
+
+            - name: Build for iOS Simulator
+              run: dotnet build -f net9.0-ios -c Release /p:ArchiveOnBuild=false /p:RuntimeIdentifier=iossimulator-x64
